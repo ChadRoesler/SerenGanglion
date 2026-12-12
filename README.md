@@ -144,7 +144,7 @@ on for the real stuff". So nothing assumes a network.
 - **Getting the `.deb` and models on** takes whichever of these is to hand:
 
   | Way | How |
-  |---|---|
+  | --- | --- |
   | microSD | Copy it onto the card. Unproven: on 21 Nov no card was in, so whether the slot shows up in its Linux is still open |
   | USB-C | `adb push` from a computer |
   | Ethernet, if someone has it | Download it on the module |
@@ -239,7 +239,7 @@ A dev version like `0.2.0.dev3` becomes `0.2.0~dev3` in the `.deb`, so dpkg sort
 ## Layout
 
 | Where | What |
-|---|---|
+| --- | --- |
 | `seren_ganglion/check.py` | `seren-ganglion check`, read-only |
 | `seren_ganglion/unit.py` | `seren-ganglion run`: the StackFlow unit |
 | `seren_ganglion/wire.py` | StackFlow's framing. Standard library only |
