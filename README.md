@@ -36,7 +36,7 @@ Download `seren-ganglion_<version>_arm64.deb` from the
 [releases](https://github.com/ChadRoesler/SerenGanglion/releases) and check it against that release's
 `SHA256SUMS`. Get it onto the module however you have to hand (below), then:
 
-```
+``` bash
 dpkg -i seren-ganglion_<version>_arm64.deb
 seren-ganglion check
 ```
@@ -46,7 +46,7 @@ The module needs no pip, no venv and no network. Everything is under `/opt/seren
 
 ### For working on it
 
-```
+``` text
 pip install seren-ganglion
 ```
 
@@ -56,7 +56,7 @@ platform. It comes as one file,
 `pyzmq-26.4.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl`, with ZeroMQ's library
 inside:
 
-```
+``` text
 pip download seren-ganglion seren-sinew --no-deps -d ganglion-wheels
 pip download pyzmq --only-binary=:all: --platform manylinux2014_aarch64 --python-version 3.10 --no-deps -d ganglion-wheels
 ```
@@ -128,7 +128,7 @@ It never decides the light.
 actually open, whoever opened it. The module has one capture device, and with nothing set up it reads
 `closed` (Chad's module, 21 Nov):
 
-```
+``` bash
 cat /proc/asound/card0/pcm0c/sub0/status
 ```
 
@@ -164,7 +164,7 @@ other may connect. M5 starts each unit as its own systemd service, `llm-<unit>.s
   They don't, so:
 - **It runs as root, boxed by systemd**, and this section says so until it's fixed:
 
-  ```
+  ``` bash
   NoNewPrivileges=yes
   CapabilityBoundingSet=
   ProtectSystem=strict
@@ -250,7 +250,7 @@ A dev version like `0.2.0.dev3` becomes `0.2.0~dev3` in the `.deb`, so dpkg sort
 
 ## Tests
 
-```
+``` bash
 cd SerenGanglion
 pip install -e ".[test]"
 python -m pytest
